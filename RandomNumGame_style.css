@@ -1,0 +1,617 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+
+/* =========================================================
+   AUTHENTIC "MIDNIGHT SIGNAL" THEME
+========================================================= */
+
+:root {
+    --bg: #070812;
+    --bg-deep: #04050c;
+    --panel: #0c0e19;
+    --panel-2: #101321;
+    --cyan: #49e7ff;
+    --cyan-dim: #1b7182;
+    --violet: #8b6cff;
+    --violet-bright: #a996ff;
+    --green: #55e6a5;
+    --red: #ff637d;
+    --white: #f1f3f8;
+    --gray: #8c91a5;
+    --gray-dark: #45495d;
+    --border: #24283a;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    min-height: 100%;
+}
+
+
+body {
+    min-height: 100vh;
+    background: radial-gradient( circle at 12% 20%, rgba(139, 108, 255, 0.08), transparent 25% ), radial-gradient( circle at 88% 75%, rgba(73, 231, 255, 0.06), transparent 25% ), var(--bg);
+    color: var(--white);
+    font-family: "Space Grotesk", sans-serif;
+    overflow-x: hidden;
+}
+
+
+    /* =========================================================
+   ATMOSPHERIC BACKGROUND
+========================================================= */
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.25;
+        background-image: linear-gradient( rgba(255,255,255,0.018) 1px, transparent 1px ), linear-gradient( 90deg, rgba(255,255,255,0.018) 1px, transparent 1px );
+        background-size: 32px 32px;
+        mask-image: linear-gradient( to bottom, black, transparent 85% );
+    }
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+    position: relative;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 20px;
+    border-bottom: 1px solid #1d2030;
+    background: linear-gradient( 135deg, #090b16, #0b0d18 55%, #080a13 );
+}
+
+
+    /* Little technical line */
+
+    .header::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 8%;
+        width: 160px;
+        height: 2px;
+        background: linear-gradient( 90deg, var(--violet), var(--cyan), transparent );
+    }
+
+
+    /* =========================================================
+   HEADER TITLE
+========================================================= */
+
+    .header h1 {
+        position: relative;
+        z-index: 2;
+        font-size: clamp(38px, 6vw, 64px);
+        font-weight: 700;
+        letter-spacing: -3px;
+        line-height: 0.95;
+        color: var(--white);
+    }
+
+
+        .header h1::before {
+            content: "01 / GAME";
+            position: absolute;
+            top: -18px;
+            left: 4px;
+            color: var(--cyan-dim);
+            font-family: "DM Mono", monospace;
+            font-size: 9px;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+
+/* =========================================================
+   HIDE OLD SKYLINE
+========================================================= */
+
+.skyline {
+    display: none;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main {
+    width: min(850px, 92%);
+    margin: 0 auto;
+    padding: 42px 0 70px;
+}
+
+
+/* =========================================================
+   SUBTITLE
+========================================================= */
+
+.subtitle {
+    margin-bottom: 22px;
+    color: var(--gray);
+    font-size: 15px;
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   RANGE CONTROLS
+========================================================= */
+
+.range-controls {
+    display: grid;
+    grid-template-columns: 1fr 30px 1fr auto;
+    align-items: end;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    background: linear-gradient( 90deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01) );
+    clip-path: polygon( 0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100% );
+}
+
+
+    /* =========================================================
+   RANGE INPUTS
+========================================================= */
+
+    .range-controls input {
+        width: 100%;
+        height: 47px;
+        border: 1px solid #303449;
+        border-radius: 5px;
+        outline: none;
+        background: #080a12;
+        color: var(--white);
+        padding: 0 14px;
+        font-family: "DM Mono", monospace;
+        font-size: 15px;
+        transition: 0.2s ease;
+    }
+
+
+        .range-controls input:hover {
+            border-color: #464b65;
+        }
+
+
+        .range-controls input:focus {
+            border-color: var(--violet);
+            box-shadow: 0 0 0 1px var(--violet), 0 0 20px rgba(139, 108, 255, 0.08);
+        }
+
+
+    /* =========================================================
+   RANGE DIVIDER
+========================================================= */
+
+    .range-controls::before {
+        content: "RANGE";
+        position: absolute;
+        display: none;
+    }
+
+
+.range-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 47px;
+    color: var(--gray-dark);
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+}
+
+
+    .range-separator span {
+        display: none;
+    }
+
+
+    .range-separator::after {
+        content: "→";
+        color: var(--gray-dark);
+        font-size: 18px;
+    }
+
+
+/* =========================================================
+   NEW TARGET
+========================================================= */
+
+#newTargetBtn {
+    height: 47px;
+    padding: 0 20px;
+    border: 1px solid var(--violet);
+    border-radius: 5px;
+    background: linear-gradient( 135deg, rgba(139,108,255,0.18), rgba(139,108,255,0.04) );
+    color: var(--violet-bright);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+
+    #newTargetBtn:hover {
+        background: rgba(139,108,255,0.22);
+        box-shadow: 0 0 24px rgba(139,108,255,0.12);
+    }
+
+
+    #newTargetBtn:active {
+        transform: scale(0.98);
+    }
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+.message {
+    position: relative;
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    margin-top: 22px;
+    padding: 14px 17px;
+    border-left: 3px solid var(--cyan);
+    background: #0b0e18;
+    color: #b6bbc9;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    transition: 0.2s ease;
+}
+
+
+    .message::before {
+        content: "STATUS";
+        margin-right: 14px;
+        color: var(--cyan);
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+
+/* =========================================================
+   ATTEMPTS
+========================================================= */
+
+.attempts {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 28px 0 16px;
+    color: var(--gray);
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+    .attempts span {
+        color: var(--cyan);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 34px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -2px;
+        text-shadow: 0 0 18px rgba(73,231,255,0.22);
+    }
+
+
+/* =========================================================
+   GUESS AREA
+========================================================= */
+
+.guess-area {
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    gap: 8px;
+    padding: 5px;
+    border: 1px solid #25293b;
+    background: #090b13;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+
+/* =========================================================
+   GUESS INPUT
+========================================================= */
+
+#guessInput {
+    width: 100%;
+    height: 64px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    outline: none;
+    background: #0e111c;
+    color: var(--white);
+    padding: 0 20px;
+    font-family: "DM Mono", monospace;
+    font-size: 22px;
+    transition: 0.2s ease;
+}
+
+
+    #guessInput::placeholder {
+        color: #363b4d;
+    }
+
+
+    #guessInput:focus {
+        border-color: rgba(73,231,255,0.45);
+        background: #0f1420;
+        box-shadow: inset 0 0 20px rgba(73,231,255,0.025);
+    }
+
+
+/* =========================================================
+   GUESS BUTTON
+========================================================= */
+
+#guessBtn {
+    position: relative;
+    height: 64px;
+    border: 0;
+    border-radius: 2px;
+    background: var(--cyan);
+    color: #031016;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.2s;
+}
+
+
+    #guessBtn::after {
+        content: "↗";
+        margin-left: 8px;
+        font-size: 16px;
+    }
+
+
+    #guessBtn:hover {
+        box-shadow: 0 0 30px rgba(73,231,255,0.2);
+        transform: translateY(-1px);
+    }
+
+
+    #guessBtn:active {
+        transform: translateY(1px);
+    }
+
+
+    #guessBtn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+    }
+
+
+/* =========================================================
+   INSTRUCTIONS
+========================================================= */
+
+.instructions {
+    position: relative;
+    margin-top: 45px;
+    padding: 25px 28px 27px;
+    border-top: 1px solid #25293b;
+    border-bottom: 1px solid #25293b;
+    background: linear-gradient( 90deg, rgba(139,108,255,0.025), transparent 50%, rgba(73,231,255,0.02) );
+}
+
+
+    .instructions::before {
+        content: "HOW TO PLAY";
+        position: absolute;
+        top: -7px;
+        left: 20px;
+        padding: 0 8px;
+        background: var(--bg);
+        color: var(--violet);
+        font-family: "DM Mono", monospace;
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+
+    .instructions h2 {
+        margin-bottom: 22px;
+        color: var(--white);
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+    }
+
+
+    .instructions ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 35px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: instructions;
+    }
+
+
+    .instructions li {
+        position: relative;
+        min-height: 45px;
+        padding: 0 0 0 39px;
+        color: #888ea1;
+        font-size: 13px;
+        line-height: 19px;
+        counter-increment: instructions;
+    }
+
+
+        .instructions li::before {
+            content: "0" counter(instructions);
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--cyan);
+            font-family: "DM Mono", monospace;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+
+        .instructions li::marker {
+            display: none;
+        }
+
+
+/* =========================================================
+   SUCCESS / ERROR STATES
+========================================================= */
+
+.message.success {
+    border-left-color: var(--green);
+    color: var(--green);
+    background: rgba(85,230,165,0.035);
+}
+
+
+    .message.success::before {
+        color: var(--green);
+        content: "SUCCESS";
+    }
+
+
+.message.error {
+    border-left-color: var(--red);
+    color: #ff8799;
+    background: rgba(255,99,125,0.035);
+}
+
+
+    .message.error::before {
+        color: var(--red);
+        content: "ERROR";
+    }
+
+
+/* =========================================================
+   DISABLED
+========================================================= */
+
+input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        min-height: 125px;
+    }
+
+
+        .header h1 {
+            font-size: 40px;
+            letter-spacing: -2px;
+        }
+
+
+    .main {
+        width: 94%;
+        padding-top: 30px;
+    }
+
+
+    .range-controls {
+        grid-template-columns: 1fr 25px 1fr;
+    }
+
+
+    #newTargetBtn {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+
+    .guess-area {
+        grid-template-columns: 1fr;
+    }
+
+
+    #guessBtn {
+        height: 54px;
+    }
+
+
+    .instructions ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .header h1 {
+        font-size: 33px;
+    }
+
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+
+    .range-controls {
+        grid-template-columns: 1fr 18px 1fr;
+    }
+
+
+    .message {
+        font-size: 10px;
+    }
+
+
+    .attempts span {
+        font-size: 30px;
+    }
+
+
+    .instructions {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
